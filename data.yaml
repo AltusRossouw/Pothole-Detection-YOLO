@@ -1,0 +1,22 @@
+# Dataset configuration for Pothole Detection
+path: ./data  # Root directory
+train: train/images  # Training images (relative to 'path')
+val: val/images      # Validation images (relative to 'path')
+test: test/images    # Test images (relative to 'path')
+
+# Class definitions
+nc: 2  # Number of classes
+names: 
+  0: pothole
+  1: drain
+
+# Additional metadata
+description: "Pothole and Drain Detection Dataset"
+version: "1.0"
+created_by: "AltusRossouw"
+license: "MIT"
+
+# Training parameters (optional, can be overridden)
+batch_size: 16
+img_size: 640
+epochs: 100

@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  pothole-detection:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pothole-detection-yolo
+    volumes:
+      - .:/workspace
+      - ./data:/workspace/data
+      - ./models:/workspace/models
+      - ./results:/workspace/results
+    environment:
+      - PYTHONPATH=/workspace
+      - PYTHONUNBUFFERED=1
+    command: ["python", "src/train_model.py", "--data", "data.yaml", "--epochs", "50"]
+    
+  # Jupyter notebook service for analysis
+  notebook:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pothole-detection-notebook
+    ports:
+      - "8888:8888"
+    volumes:
+      - .:/workspace
+      - ./notebooks:/workspace/notebooks
+    environment:
+      - PYTHONPATH=/workspace
+    command: ["jupyter", "notebook", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root"]
